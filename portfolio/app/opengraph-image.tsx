@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${site.name}, ${site.role}`;
+export const alt = `${site.name}, ${site.role}, ${site.tagline.toLowerCase()}`;
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -15,7 +15,7 @@ export default function OpengraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: "#07090f",
+        backgroundColor: "#0a2730",
         padding: "72px",
         fontFamily: "sans-serif",
       }}
@@ -35,9 +35,9 @@ export default function OpengraphImage() {
             width: "72px",
             height: "72px",
             borderRadius: "16px",
-            border: "1px solid rgba(77, 141, 255, 0.35)",
-            backgroundColor: "rgba(77, 141, 255, 0.12)",
-            color: "#4d8dff",
+            border: "1px solid rgba(94, 234, 212, 0.35)",
+            backgroundColor: "rgba(94, 234, 212, 0.1)",
+            color: "#5eead4",
             fontSize: "30px",
             fontWeight: 700,
           }}
@@ -52,19 +52,19 @@ export default function OpengraphImage() {
             padding: "10px 20px",
             borderRadius: "999px",
             border: "1px solid #1c2540",
-            backgroundColor: "#0c1120",
-            color: "#94a2c0",
+            backgroundColor: "#071a21",
+            color: "#93b3bb",
             fontSize: "20px",
           }}
         >
-          {site.availabilityBadge}
+          Disponible dès maintenant
         </div>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div
           style={{
-            color: "#e9edf7",
+            color: "#e4f1f3",
             fontSize: "68px",
             fontWeight: 700,
             lineHeight: 1.1,
@@ -79,15 +79,15 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             marginTop: "24px",
-            color: "#4d8dff",
+            color: "#5eead4",
             fontSize: "40px",
             fontWeight: 600,
           }}
         >
           {site.role}
-          <span style={{ color: "#94a2c0", margin: "0 16px" }}>/</span>
-          <span style={{ color: "#94a2c0", fontSize: "32px" }}>
-            {site.secondaryRole}
+          <span style={{ color: "#93b3bb", margin: "0 16px" }}>/</span>
+          <span style={{ color: "#f5b942", fontSize: "30px" }}>
+            Stage en alternance
           </span>
         </div>
       </div>
@@ -97,11 +97,11 @@ export default function OpengraphImage() {
           style={{
             width: "56px",
             height: "3px",
-            backgroundColor: "#4d8dff",
+            backgroundColor: "#5eead4",
             marginRight: "20px",
           }}
         />
-        <div style={{ color: "#94a2c0", fontSize: "24px" }}>
+        <div style={{ color: "#93b3bb", fontSize: "24px" }}>
           {site.stackLine}
         </div>
       </div>

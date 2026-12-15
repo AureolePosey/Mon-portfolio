@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 
 import { site } from "@/data/site";
+import { cn } from "@/lib/utils";
 
 // Registration marks, borrowed from technical drawings.
 const marks = [
@@ -9,6 +11,8 @@ const marks = [
   "-bottom-2 -left-2 border-b-2 border-l-2",
   "-bottom-2 -right-2 border-b-2 border-r-2",
 ];
+
+const stages = ["Ingest", "Transform", "Model", "Serve"];
 
 export function HeroVisual() {
   return (
@@ -41,6 +45,41 @@ export function HeroVisual() {
           />
         ))}
       </div>
+
+      {/* Decorative pipeline motif. */}
+      <ol aria-hidden className="mt-7 grid grid-cols-4">
+        {stages.map((stage, index) => {
+          const isLast = index === stages.length - 1;
+
+          return (
+            <li
+              key={stage}
+              className="reveal relative flex flex-col items-center"
+              style={{ "--reveal-delay": `${300 + index * 120}ms` } as CSSProperties}
+            >
+              {isLast ? null : (
+                <span className="absolute left-1/2 top-[4px] h-px w-full bg-gradient-to-r from-accent/70 to-accent/20" />
+              )}
+              <span
+                className={cn(
+                  "relative z-10 size-2.5 rotate-45 border",
+                  isLast
+                    ? "border-amber bg-amber"
+                    : "border-accent bg-background",
+                )}
+              />
+              <span
+                className={cn(
+                  "mt-2.5 font-mono text-[10px] uppercase tracking-[0.14em]",
+                  isLast ? "text-amber" : "text-muted",
+                )}
+              >
+                {stage}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
 
       <div className="mt-5 flex items-center justify-between border-t border-border pt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
         <span>{site.location}</span>

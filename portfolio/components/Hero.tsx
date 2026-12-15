@@ -48,7 +48,7 @@ export function Hero() {
                   {site.role}
                 </p>
                 <p className="mt-1.5 font-mono text-sm uppercase tracking-[0.14em] text-muted">
-                  {site.tagline}
+                  {site.location} · Mobile : {site.mobility}
                 </p>
               </div>
             </FadeIn>

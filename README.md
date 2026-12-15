@@ -54,7 +54,9 @@ Le texte du site est rangé dans `portfolio/data/`, séparé des composants :
 | Fichier | Contenu |
 | --- | --- |
 | `site.ts` | Informations personnelles, liens, disponibilité, SEO |
-| `projects.ts` | Projets |
+| `projects.ts` | Projets data, avec leur page de détail |
+| `otherProjects.ts` | Autres projets, listés sans page de détail |
+| `journey.ts` | Étapes du parcours (section À propos) |
 | `experience.ts` | Expériences professionnelles |
 | `education.ts` | Formations |
 | `certifications.ts` | Certifications |

@@ -34,7 +34,7 @@ export const journeySteps: JourneyStep[] = [
     title: "Bac+5 à l'EPSI Lille",
     description:
       "Mastère Expert en informatique et systèmes d'information, parcours Data, IA & DevOps. Je cherche un stage en alternance en Data Engineering pour les deux ans du cursus.",
-    skills: ["Data Engineering", "IA", "DevOps"],
+    skills: ["Data Engineering", "Intelligence artificielle"],
     icon: "chart",
   },
 ];

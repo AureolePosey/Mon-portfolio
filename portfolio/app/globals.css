@@ -2,40 +2,40 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Light theme */
+/* Light theme: warm paper, Klein blue, vermilion for key elements */
 :root {
-  --background: #ffffff;
-  --surface: #ffffff;
-  --surface-hover: #eef6f6;
-  --band: #f3f8f8;
-  --border: #d6e4e6;
-  --border-strong: #b3cbcf;
-  --foreground: #071a21;
-  --muted: #45616b;
+  --background: #f3f0e8;
+  --surface: #fbfaf6;
+  --surface-hover: #ece8dd;
+  --band: #ebe6da;
+  --border: #d8d2c3;
+  --border-strong: #b9b19e;
+  --foreground: #111527;
+  --muted: #545a6e;
 
-  --accent: #0f766e;
-  --accent-hover: #115e59;
-  --accent-soft: rgba(15, 118, 110, 0.08);
+  --accent: #002fa7;
+  --accent-hover: #00237d;
+  --accent-soft: rgba(0, 47, 167, 0.07);
 
-  --amber: #a15c07;
+  --signal: #b83a0b;
 }
 
-/* Dark theme: petrol blue, turquoise accent, amber for key elements */
+/* Dark theme: indigo ink, periwinkle blue, light vermilion */
 .dark {
-  --background: #071a21;
-  --surface: #0a2730;
-  --surface-hover: #0e313b;
-  --band: #08202a;
-  --border: #15404b;
-  --border-strong: #22586a;
-  --foreground: #e4f1f3;
-  --muted: #93b3bb;
+  --background: #0b0e24;
+  --surface: #11153a;
+  --surface-hover: #171c4a;
+  --band: #0d1130;
+  --border: #232a5e;
+  --border-strong: #343d7c;
+  --foreground: #eceaf6;
+  --muted: #a3a6c8;
 
-  --accent: #5eead4;
-  --accent-hover: #99f6e4;
-  --accent-soft: rgba(94, 234, 212, 0.09);
+  --accent: #8fa2ff;
+  --accent-hover: #b3c0ff;
+  --accent-soft: rgba(143, 162, 255, 0.1);
 
-  --amber: #f5b942;
+  --signal: #ff8f5e;
 }
 
 /* Tailwind tokens */
@@ -53,7 +53,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
 
-  --color-amber: var(--amber);
+  --color-signal: var(--signal);
 
   --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-plex-mono);

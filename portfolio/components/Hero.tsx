@@ -28,8 +28,8 @@ export function Hero() {
             <FadeIn>
               <span className="inline-flex items-center gap-2.5 rounded-[2px] border border-border bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                 <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber opacity-60" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-amber" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-60" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-signal" />
                 </span>
                 {site.availabilityBadge}
               </span>

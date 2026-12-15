@@ -39,7 +39,7 @@ export function About() {
               Engineering : 26 semaines en entreprise sur deux ans, au rythme
               du calendrier de l&apos;école.
             </p>
-            <p className="border-l-2 border-amber pl-5 text-foreground">
+            <p className="border-l-2 border-signal pl-5 text-foreground">
               Basé à Lille, mobile dans le Nord, en Île-de-France et à Caen.
               Disponible dès maintenant.
             </p>

@@ -15,7 +15,7 @@ export default function OpengraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: "#0a2730",
+        backgroundColor: "#002fa7",
         padding: "72px",
         fontFamily: "sans-serif",
       }}
@@ -35,9 +35,9 @@ export default function OpengraphImage() {
             width: "72px",
             height: "72px",
             borderRadius: "16px",
-            border: "1px solid rgba(94, 234, 212, 0.35)",
-            backgroundColor: "rgba(94, 234, 212, 0.1)",
-            color: "#5eead4",
+            border: "1px solid rgba(243, 240, 232, 0.5)",
+            backgroundColor: "rgba(243, 240, 232, 0.08)",
+            color: "#f3f0e8",
             fontSize: "30px",
             fontWeight: 700,
           }}
@@ -51,9 +51,9 @@ export default function OpengraphImage() {
             alignItems: "center",
             padding: "10px 20px",
             borderRadius: "999px",
-            border: "1px solid #1c2540",
-            backgroundColor: "#071a21",
-            color: "#93b3bb",
+            border: "1px solid rgba(243, 240, 232, 0.4)",
+            backgroundColor: "rgba(0, 0, 0, 0.12)",
+            color: "#c9d1f2",
             fontSize: "20px",
           }}
         >
@@ -64,7 +64,7 @@ export default function OpengraphImage() {
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div
           style={{
-            color: "#e4f1f3",
+            color: "#f3f0e8",
             fontSize: "68px",
             fontWeight: 700,
             lineHeight: 1.1,
@@ -79,14 +79,14 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             marginTop: "24px",
-            color: "#5eead4",
+            color: "#f3f0e8",
             fontSize: "40px",
             fontWeight: 600,
           }}
         >
           {site.role}
-          <span style={{ color: "#93b3bb", margin: "0 16px" }}>/</span>
-          <span style={{ color: "#f5b942", fontSize: "30px" }}>
+          <span style={{ color: "#c9d1f2", margin: "0 16px" }}>/</span>
+          <span style={{ color: "#ff8f5e", fontSize: "30px" }}>
             Stage en alternance
           </span>
         </div>
@@ -97,11 +97,11 @@ export default function OpengraphImage() {
           style={{
             width: "56px",
             height: "3px",
-            backgroundColor: "#5eead4",
+            backgroundColor: "#f3f0e8",
             marginRight: "20px",
           }}
         />
-        <div style={{ color: "#93b3bb", fontSize: "24px" }}>
+        <div style={{ color: "#c9d1f2", fontSize: "24px" }}>
           {site.stackLine}
         </div>
       </div>

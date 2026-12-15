@@ -71,7 +71,7 @@ export function ProjectCard({
           {project.tagline}
         </p>
 
-        <p className="mt-4 flex gap-2.5 border-l-2 border-amber pl-3 text-sm font-medium leading-snug text-foreground">
+        <p className="mt-4 flex gap-2.5 border-l-2 border-signal pl-3 text-sm font-medium leading-snug text-foreground">
           <span className="sr-only">Résultat : </span>
           {project.keyResult}
         </p>

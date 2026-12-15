@@ -228,7 +228,7 @@ export default async function ProjectPage(
             {project.results && project.results.length > 0 ? (
               <FadeIn>
                 <h2 className="flex items-center gap-2.5 text-xl font-semibold tracking-tight">
-                  <CircleCheckBig className="size-5 text-amber" aria-hidden />
+                  <CircleCheckBig className="size-5 text-signal" aria-hidden />
                   Résultats
                 </h2>
                 <ul className="mt-6 flex flex-col gap-3">
@@ -238,7 +238,7 @@ export default async function ProjectPage(
                       className="flex gap-3 text-sm leading-relaxed text-muted"
                     >
                       <CircleCheckBig
-                        className="mt-0.5 size-4 shrink-0 text-amber"
+                        className="mt-0.5 size-4 shrink-0 text-signal"
                         aria-hidden
                       />
                       {result}

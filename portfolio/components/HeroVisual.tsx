@@ -64,14 +64,14 @@ export function HeroVisual() {
                 className={cn(
                   "relative z-10 size-2.5 rotate-45 border",
                   isLast
-                    ? "border-amber bg-amber"
+                    ? "border-signal bg-signal"
                     : "border-accent bg-background",
                 )}
               />
               <span
                 className={cn(
                   "mt-2.5 font-mono text-[10px] uppercase tracking-[0.14em]",
-                  isLast ? "text-amber" : "text-muted",
+                  isLast ? "text-signal" : "text-muted",
                 )}
               >
                 {stage}

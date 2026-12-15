@@ -2,45 +2,39 @@ import type { JourneyStep } from "@/types";
 
 export const journeySteps: JourneyStep[] = [
   {
-    id: "software-development",
-    label: "Le point de départ",
-    title: "Développement logiciel",
+    id: "full-stack",
+    label: "2022 - 2026",
+    title: "Développement full stack",
     description:
-      "J'ai commencé par le développement web : structurer une application, modéliser une base de données, exposer des APIs. C'est là que j'ai appris à écrire du code destiné à durer, pas seulement à fonctionner.",
-    skills: ["PHP", "Symfony", "JavaScript", "React.js", "MySQL", "REST API"],
+      "Quatre ans chez ROST Digital Services sur des applications métier, de la modélisation des données à la mise en production. C'est là que j'ai eu mes premières missions data.",
+    skills: ["PHP", "Symfony", "React.js", "MySQL", "UML"],
     icon: "code",
   },
   {
-    id: "professional-experience",
-    label: "La mise à l'épreuve",
-    title: "Quatre ans en entreprise",
+    id: "teaching",
+    label: "2024 - 2026",
+    title: "Formateur en bases de données",
     description:
-      "Du recueil des besoins à la mise en production, j'ai vu ce qu'une application subit une fois livrée : les environnements qui diffèrent, les déploiements manuels, les régressions. Ce sont ces problèmes qui m'ont amené vers le DevOps.",
-    skills: [
-      "Architecture logicielle",
-      "Bases de données",
-      "Débogage",
-      "Mise en production",
-      "Git",
-    ],
-    icon: "server",
-  },
-  {
-    id: "data-engineering",
-    label: "L'élargissement",
-    title: "Projets Data Engineering",
-    description:
-      "J'ai construit des pipelines de données de bout en bout, versionnés et testés, dont un couvert par une chaîne d'intégration continue. Une première approche de l'industrialisation d'un traitement.",
-    skills: ["Python", "SQL", "PySpark", "Apache Airflow", "GitHub Actions"],
+      "En parallèle, j'ai enseigné la modélisation, le SQL et l'administration de SGBD à CSU Le Pharaon et chez Jesmar, à temps partiel.",
+    skills: ["SQL", "Modélisation", "SGBD"],
     icon: "database",
   },
   {
-    id: "devops-training",
-    label: "Aujourd'hui",
-    title: "Formation Expert DevOps",
+    id: "data-projects",
+    label: "2026",
+    title: "Projets Data Engineering",
     description:
-      "Je me forme à l'automatisation des systèmes, à la conteneurisation, aux pipelines CI/CD et à l'Infrastructure as Code. Mon objectif : relier le développement et l'exploitation, en m'appuyant sur mon expérience des deux côtés de la chaîne.",
-    skills: ["Linux", "Docker", "CI/CD", "Terraform", "Ansible", "Kubernetes"],
-    icon: "terminal",
+      "Cinq projets publiés sur GitHub : détection de fraude sur plus d'un million de transactions, data warehouses en schéma en étoile, pipeline orchestré par Airflow avec tests et contrôles qualité.",
+    skills: ["Python", "PySpark", "Spark SQL", "Apache Airflow", "Parquet"],
+    icon: "workflow",
+  },
+  {
+    id: "epsi",
+    label: "Aujourd'hui",
+    title: "Bac+5 à l'EPSI Lille",
+    description:
+      "Mastère Expert en informatique et systèmes d'information, parcours Data, IA & DevOps. Je cherche un stage en alternance en Data Engineering pour les deux ans du cursus.",
+    skills: ["Data Engineering", "IA", "DevOps"],
+    icon: "chart",
   },
 ];

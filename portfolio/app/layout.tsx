@@ -23,7 +23,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
   title: {
-    default: `${site.name} | ${site.role}`,
+    default: site.seoTitle,
     template: `%s | ${site.name}`,
   },
   description: site.seoDescription,
@@ -36,12 +36,12 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: site.siteUrl,
     siteName: `${site.name} | ${site.role}`,
-    title: `${site.name} | ${site.role}`,
+    title: site.seoTitle,
     description: site.seoDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.role}`,
+    title: site.seoTitle,
     description: site.seoDescription,
   },
   robots: {

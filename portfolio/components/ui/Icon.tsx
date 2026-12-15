@@ -1,13 +1,4 @@
-import {
-  ChartColumnBig,
-  Cloud,
-  CodeXml,
-  Container,
-  Database,
-  Server,
-  Terminal,
-  Workflow,
-} from "lucide-react";
+import { ChartColumnBig, Cloud, CodeXml, Database, Workflow } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { IconName } from "@/types";
 
@@ -17,9 +8,6 @@ const icons: Record<IconName, LucideIcon> = {
   cloud: Cloud,
   code: CodeXml,
   chart: ChartColumnBig,
-  server: Server,
-  terminal: Terminal,
-  container: Container,
 };
 
 export function Icon({

@@ -5,12 +5,7 @@ import { PipelineDiagram } from "@/components/PipelineDiagram";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { Card } from "@/components/ui/Card";
 import { TechBadge } from "@/components/ui/TechBadge";
-import {
-  categoryBadgeClasses,
-  categoryLabels,
-  statusBadgeClasses,
-  statusLabels,
-} from "@/lib/categories";
+import { categoryBadgeClasses, categoryLabels } from "@/lib/categories";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
 
@@ -22,7 +17,6 @@ export function ProjectCard({
   index: string;
 }) {
   const isFeatured = project.featured;
-  const isCompleted = project.status === "completed";
 
   return (
     <Card
@@ -43,15 +37,6 @@ export function ProjectCard({
             )}
           >
             {categoryLabels[project.category]}
-          </span>
-
-          <span
-            className={cn(
-              "rounded-[2px] border px-2 py-[3px] font-mono text-[11px] uppercase tracking-[0.1em]",
-              statusBadgeClasses[project.status],
-            )}
-          >
-            {statusLabels[project.status]}
           </span>
 
           {isFeatured ? (
@@ -86,18 +71,15 @@ export function ProjectCard({
           {project.tagline}
         </p>
 
+        <p className="mt-4 flex gap-2.5 border-l-2 border-amber pl-3 text-sm font-medium leading-snug text-foreground">
+          <span className="sr-only">Résultat : </span>
+          {project.keyResult}
+        </p>
+
         <ul className="mt-5 flex flex-wrap gap-1.5">
           {project.technologies.slice(0, isFeatured ? 8 : 5).map((tech) => (
             <li key={tech}>
-              <TechBadge
-                label={tech}
-                size="sm"
-                variant={
-                  project.category === "software-development"
-                    ? "default"
-                    : "accent"
-                }
-              />
+              <TechBadge label={tech} size="sm" variant="accent" />
             </li>
           ))}
         </ul>
@@ -119,10 +101,6 @@ export function ProjectCard({
               <GitHubIcon className="size-3.5" />
               Code
             </a>
-          ) : project.plannedRepository ? (
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
-              Dépôt à créer
-            </span>
           ) : null}
         </div>
       </div>
@@ -130,7 +108,7 @@ export function ProjectCard({
       {isFeatured ? (
         <div className="mt-8 shrink-0 border-t border-border pt-6 lg:mt-0 lg:w-[20rem] lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
           <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-            {isCompleted ? "Architecture" : "Architecture prévue"}
+            Pipeline
           </p>
           <PipelineDiagram
             stages={project.pipeline.map(({ label }) => ({ label }))}

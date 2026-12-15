@@ -4,246 +4,75 @@ const GITHUB = "https://github.com/AureolePosey";
 
 export const projects: Project[] = [
   {
-    slug: "linux-server-automation",
-    title: "Linux Server Automation",
-    category: "systems-automation",
-    status: "planned",
-    featured: false,
-    tagline:
-      "Provisionnement et durcissement d'un serveur Ubuntu pilotés par des scripts Bash.",
-    description:
-      "Projet d'automatisation de la mise en service d'un serveur Ubuntu : installation des paquets, configuration des services, règles de pare-feu, accès SSH et tâches planifiées. L'objectif est de remplacer une suite de commandes tapées à la main par des scripts rejouables et documentés.",
-    problem:
-      "Configurer un serveur à la main ne laisse aucune trace de ce qui a été fait. Au deuxième serveur, les réglages diffèrent déjà, et plus rien ne garantit qu'un redéploiement donnera le même résultat.",
-    objectives: [
-      "Automatiser l'installation et la configuration des services de base",
-      "Appliquer des règles de pare-feu et un accès SSH restreint",
-      "Planifier les mises à jour et les tâches récurrentes avec cron",
-      "Journaliser chaque exécution pour pouvoir vérifier ce qui a été appliqué",
-      "Documenter les choix de configuration et leurs conséquences",
-    ],
-    pipeline: [
-      { label: "Administrateur", detail: "Lance le script de provisionnement" },
-      { label: "Scripts Bash", detail: "Installation et configuration" },
-      { label: "Serveur Ubuntu", detail: "Paquets, utilisateurs, services" },
-      { label: "SSH / UFW / Nginx", detail: "Accès, pare-feu, serveur web" },
-      { label: "Journalisation", detail: "Traces et vérifications" },
-    ],
-    technologies: ["Linux", "Ubuntu", "Bash", "SSH", "UFW", "Nginx", "cron"],
-    roadmap: [
-      "Créer le dépôt et la structure des scripts",
-      "Script d'installation des paquets et de création des utilisateurs",
-      "Configuration SSH et règles UFW",
-      "Installation et configuration de Nginx",
-      "Tâches cron de mise à jour et de sauvegarde",
-      "Tests sur une machine virtuelle neuve, puis documentation",
-    ],
-    screenshots: [],
-    plannedRepository: "linux-server-automation",
-  },
-  {
-    slug: "fullstack-app-docker",
-    title: "Full Stack App Containerization",
-    category: "containerization",
-    status: "planned",
-    featured: false,
-    tagline:
-      "Conteneurisation d'une application web multi-services avec Docker et Docker Compose.",
-    description:
-      "Projet de mise en conteneurs d'une application web complète : interface, API et base de données, derrière un reverse proxy Nginx. Chaque service est isolé, et l'ensemble démarre avec une seule commande.",
-    problem:
-      "Une application qui fonctionne sur un poste ne fonctionne pas forcément sur un autre : versions différentes, dépendances manquantes, configuration locale. Conteneuriser revient à livrer l'environnement avec le code.",
-    objectives: [
-      "Écrire des images Docker propres, avec des builds multi-stage là où c'est utile",
-      "Séparer les services et définir les réseaux entre eux",
-      "Gérer la persistance des données avec des volumes",
-      "Externaliser la configuration dans des variables d'environnement",
-      "Ne jamais versionner de secrets dans le dépôt",
-      "Documenter le démarrage et l'arrêt de la pile",
-    ],
-    pipeline: [
-      { label: "Client Web", detail: "Navigateur" },
-      { label: "Nginx", detail: "Reverse proxy" },
-      { label: "Frontend", detail: "Interface conteneurisée" },
-      { label: "API Backend", detail: "Service applicatif conteneurisé" },
-      { label: "Base de données", detail: "PostgreSQL ou MySQL avec volume" },
-    ],
-    technologies: [
-      "Docker",
-      "Docker Compose",
-      "Nginx",
-      "PostgreSQL",
-      "Variables d'environnement",
-    ],
-    roadmap: [
-      "Choisir l'application à conteneuriser",
-      "Écrire le Dockerfile de l'API, puis celui du frontend",
-      "Composer les services, réseaux et volumes",
-      "Configurer le reverse proxy Nginx",
-      "Externaliser la configuration et vérifier qu'aucun secret ne traîne",
-      "Documenter la procédure de démarrage",
-    ],
-    screenshots: [],
-    plannedRepository: "fullstack-app-docker",
-  },
-  {
-    slug: "cicd-pipeline-devsecops",
-    title: "CI/CD Pipeline with Security Scanning",
-    category: "cicd",
-    status: "planned",
-    featured: false,
-    tagline:
-      "Pipeline GitHub Actions qui teste, analyse les vulnérabilités, construit et publie une image.",
-    description:
-      "Projet de chaîne d'intégration et de livraison continues : à chaque push, les tests s'exécutent, l'image est analysée par Trivy, puis construite et publiée sur GitHub Container Registry si les conditions sont réunies.",
-    problem:
-      "Tester et publier manuellement est long et irrégulier. Sans contrôle automatisé, une dépendance vulnérable peut se retrouver en production sans que personne ne l'ait vue passer.",
-    objectives: [
-      "Déclencher le workflow automatiquement à chaque push",
-      "Exécuter les tests avant toute construction d'image",
-      "Analyser les vulnérabilités avec Trivy",
-      "Définir un seuil de blocage adapté à la gravité des failles",
-      "Publier l'image uniquement quand toutes les étapes passent",
-      "Gérer les secrets et limiter les permissions du workflow au minimum",
-    ],
-    pipeline: [
-      { label: "Git Push", detail: "Déclenche le workflow" },
-      { label: "GitHub Actions", detail: "Exécution du pipeline" },
-      { label: "Tests", detail: "Vérifications automatisées" },
-      { label: "Trivy", detail: "Analyse des vulnérabilités" },
-      { label: "Docker Build", detail: "Construction de l'image" },
-      { label: "GHCR", detail: "Publication de l'image" },
-    ],
-    technologies: [
-      "GitHub Actions",
-      "Docker",
-      "Trivy",
-      "GitHub Container Registry",
-      "YAML",
-    ],
-    roadmap: [
-      "Écrire le workflow de base et le déclencheur",
-      "Ajouter l'étape de tests",
-      "Intégrer Trivy et définir les règles de blocage",
-      "Construire l'image et la pousser sur GHCR",
-      "Restreindre les permissions du token et gérer les secrets",
-      "Documenter le fonctionnement du pipeline",
-    ],
-    screenshots: [],
-    plannedRepository: "cicd-pipeline-devsecops",
-  },
-  {
-    slug: "azure-terraform-infra",
-    title: "Azure Infrastructure as Code",
-    category: "cloud-iac",
-    status: "planned",
-    featured: false,
-    tagline:
-      "Infrastructure Azure décrite avec Terraform, puis configurée avec Ansible.",
-    description:
-      "Projet de déploiement reproductible d'une infrastructure Azure : réseau virtuel, machine virtuelle et stockage décrits en Terraform, puis configuration des machines automatisée avec Ansible.",
-    problem:
-      "Une infrastructure créée à la main dans une console Cloud n'est ni traçable ni reproductible. Décrire cette infrastructure dans du code versionné permet de la recréer à l'identique et de la détruire proprement.",
-    objectives: [
-      "Versionner la description de l'infrastructure",
-      "Utiliser des variables et des outputs plutôt que des valeurs figées",
-      "Gérer l'état Terraform de manière fiable",
-      "Automatiser la configuration des machines avec Ansible",
-      "Ne publier aucun secret ni identifiant dans le dépôt",
-      "Documenter les commandes de planification, de création et de destruction",
-    ],
-    pipeline: [
-      { label: "Code Terraform", detail: "Description des ressources" },
-      { label: "Provisionnement", detail: "Plan puis application sur Azure" },
-      { label: "Réseau", detail: "Virtual Network et règles d'accès" },
-      { label: "Machine virtuelle", detail: "Calcul et stockage associés" },
-      { label: "Ansible", detail: "Configuration et installation" },
-      { label: "Vérifications", detail: "Contrôle de l'état obtenu" },
-    ],
-    technologies: [
-      "Terraform",
-      "Microsoft Azure",
-      "Azure Virtual Network",
-      "Azure Virtual Machines",
-      "Azure Storage",
-      "Ansible",
-    ],
-    roadmap: [
-      "Définir le périmètre minimal de l'infrastructure",
-      "Écrire les ressources réseau en Terraform",
-      "Ajouter la machine virtuelle et le stockage",
-      "Écrire les playbooks Ansible de configuration",
-      "Tester le cycle création puis destruction complet",
-      "Documenter le coût des ressources et la procédure de nettoyage",
-    ],
-    limitations: [
-      "Les ressources Cloud sont facturées : l'environnement sera créé pour les tests puis détruit systématiquement.",
-    ],
-    screenshots: [],
-    plannedRepository: "azure-terraform-infra",
-  },
-  {
-    slug: "data-platform-k8s-gitops",
-    title: "Data Platform on Kubernetes (GitOps)",
-    category: "platform-engineering",
-    status: "planned",
+    slug: "mobile-money-fraud-detection",
+    title: "Mobile Money Fraud Detection",
+    category: "data-engineering",
     featured: true,
+    period: "2026",
     tagline:
-      "Plateforme de traitement de données déployée sur Kubernetes, pilotée en GitOps et supervisée.",
+      "Détection de fraude sur plus d'un million de transactions Mobile Money avec PySpark.",
+    keyResult: "1,5 % de transactions frauduleuses identifiées sur plus d'1 million",
     description:
-      "Projet qui relie mes trois domaines : un pipeline de données conteneurisé, déployé sur Kubernetes, livré par une approche GitOps avec Argo CD, et supervisé par Prometheus et Grafana. C'est l'objectif à long terme de mon parcours, pas une plateforme déjà en service.",
+      "Pipeline de bout en bout détectant les transactions frauduleuses sur un jeu de données Mobile Money de plus d'un million d'enregistrements. L'architecture médaillon en six étapes combine contrôles qualité, ingénierie de variables comportementales et règles métier de détection, avec un reporting final par ville et par opérateur.",
     problem:
-      "Un pipeline de données qui tourne sur une seule machine ne résiste ni à la montée en charge ni à une panne. L'industrialiser demande de l'orchestration, un déploiement traçable et des métriques pour savoir ce qui se passe réellement.",
-    objectives: [
-      "Déployer un traitement de données conteneurisé sur Kubernetes",
-      "Versionner les manifests et les charts Helm",
-      "Mettre en place un déploiement GitOps avec Argo CD",
-      "Exposer des métriques utiles et construire des dashboards",
-      "Documenter la configuration et le fonctionnement de la plateforme",
-    ],
+      "Sur un volume d'un million de transactions, la fraude ne se repère ni à l'œil ni par un simple seuil sur le montant. Un comportement frauduleux se définit par rapport aux habitudes de l'utilisateur : c'est l'écart à sa propre moyenne qui compte, pas la valeur absolue. Il fallait donc reconstruire l'historique comportemental de chaque compte avant de pouvoir qualifier quoi que ce soit.",
+    solution:
+      "J'ai construit une couche de feature engineering qui calcule, par utilisateur, des moyennes glissantes et une fréquence de transaction quotidienne à l'aide de Window Functions Spark. La détection s'appuie ensuite sur deux familles de règles : des seuils critiques absolus et des anomalies relatives au comportement habituel du compte. Les données sont stockées en Parquet partitionné par date, ce qui restreint la lecture aux seules partitions utiles. Le pipeline est idempotent : le relancer ne duplique rien.",
     pipeline: [
-      { label: "Sources de données", detail: "Fichiers ou flux en entrée" },
-      { label: "Traitement", detail: "Pipeline conteneurisé" },
-      { label: "GitHub Actions", detail: "Build et publication des images" },
-      { label: "Registry", detail: "Images versionnées" },
-      { label: "Helm / Git", detail: "État souhaité du cluster" },
-      { label: "Argo CD", detail: "Synchronisation GitOps" },
-      { label: "Kubernetes", detail: "Exécution des charges de travail" },
-      { label: "Prometheus / Grafana", detail: "Métriques et dashboards" },
+      { label: "Ingestion", detail: "CSV bruts convertis en Parquet optimisé" },
+      {
+        label: "Data Quality",
+        detail: "Audit automatisé des types et des valeurs manquantes",
+      },
+      {
+        label: "Cleaning",
+        detail: "Déduplication et filtrage des montants incohérents",
+      },
+      {
+        label: "Feature Engineering",
+        detail: "Moyennes glissantes et fréquence quotidienne par compte",
+      },
+      {
+        label: "Fraud Detection",
+        detail: "Seuils critiques et anomalies relatives au comportement",
+      },
+      {
+        label: "Fraud Analytics",
+        detail: "Taux de fraude par ville et par opérateur",
+      },
     ],
     technologies: [
-      "Kubernetes",
-      "k3s",
-      "Helm",
-      "Argo CD",
-      "Prometheus",
-      "Grafana",
-      "Terraform",
-      "GitHub Actions",
+      "Python",
+      "PySpark",
+      "Spark SQL",
+      "Window Functions",
+      "Parquet",
+      "Linux / WSL",
     ],
-    roadmap: [
-      "Monter un cluster local avec k3s pour éviter tout coût",
-      "Déployer une première application conteneurisée",
-      "Écrire les charts Helm et versionner les manifests",
-      "Installer Argo CD et basculer le déploiement en GitOps",
-      "Brancher Prometheus et construire les premiers dashboards",
-      "Y faire tourner un pipeline de données complet",
+    challenges: [
+      "Qualifier une fraude par rapport au comportement habituel du compte et non par un seuil fixe, ce qui impose de calculer des agrégats glissants par utilisateur avec des Window Functions.",
+      "Partitionner le stockage Parquet par date pour que les requêtes ne lisent que les partitions concernées, sans quoi chaque analyse rescanne le million de lignes.",
+      "Rendre le pipeline idempotent afin qu'une réexécution après incident ne produise ni doublon ni double comptage.",
+      "Mettre en place une journalisation exploitable en production plutôt que des affichages console.",
     ],
-    limitations: [
-      "La première version tournera sur un cluster local k3s. Un déploiement sur AKS ne sera envisagé que si le besoin le justifie, pour éviter des coûts Cloud inutiles.",
+    results: [
+      "Plus de 1 000 000 de transactions traitées de bout en bout",
+      "Taux de fraude détecté d'environ 1,5 % sur l'ensemble du volume",
+      "Zones à risque identifiées et hiérarchisées : Cotonou, Parakou, Abomey-Calavi",
+      "Stockage Parquet partitionné par date, réduisant le volume relu à chaque analyse",
     ],
     screenshots: [],
-    plannedRepository: "data-platform-k8s-gitops",
+    github: `${GITHUB}/mobile-money-transactions-fraud-detection-pyspark`,
   },
   {
     slug: "healthcare-data-platform",
     title: "Healthcare Data Platform",
     category: "data-engineering",
-    status: "completed",
     featured: false,
     period: "2026",
     tagline:
       "Plateforme de bout en bout transformant cinq sources hospitalières en Data Warehouse analytique, orchestrée par Airflow.",
+    keyResult: "Pipeline complet en 55 s en local, 3 min sous Airflow",
     description:
       "Pipeline complet en architecture médaillon : cinq fichiers CSV hospitaliers bruts deviennent un entrepôt interrogeable en SQL, accompagné de rapports analytiques. Le traitement se décompose en six étapes séquentielles orchestrées par un DAG Apache Airflow, avec des contrôles qualité bloquants entre les couches et 16 tests unitaires pytest.",
     problem:
@@ -306,75 +135,14 @@ export const projects: Project[] = [
     github: `${GITHUB}/healthcare-data-platform`,
   },
   {
-    slug: "mobile-money-fraud-detection",
-    title: "Mobile Money Fraud Detection",
-    category: "data-engineering",
-    status: "completed",
-    featured: false,
-    period: "2026",
-    tagline:
-      "Détection de fraude sur plus d'un million de transactions Mobile Money avec PySpark.",
-    description:
-      "Pipeline de bout en bout détectant les transactions frauduleuses sur un jeu de données Mobile Money de plus d'un million d'enregistrements. L'architecture médaillon en six étapes combine contrôles qualité, ingénierie de variables comportementales et règles métier de détection, avec un reporting final par ville et par opérateur.",
-    problem:
-      "Sur un volume d'un million de transactions, la fraude ne se repère ni à l'œil ni par un simple seuil sur le montant. Un comportement frauduleux se définit par rapport aux habitudes de l'utilisateur : c'est l'écart à sa propre moyenne qui compte, pas la valeur absolue. Il fallait donc reconstruire l'historique comportemental de chaque compte avant de pouvoir qualifier quoi que ce soit.",
-    solution:
-      "J'ai construit une couche de feature engineering qui calcule, par utilisateur, des moyennes glissantes et une fréquence de transaction quotidienne à l'aide de Window Functions Spark. La détection s'appuie ensuite sur deux familles de règles : des seuils critiques absolus et des anomalies relatives au comportement habituel du compte. Les données sont stockées en Parquet partitionné par date, ce qui restreint la lecture aux seules partitions utiles. Le pipeline est idempotent : le relancer ne duplique rien.",
-    pipeline: [
-      { label: "Ingestion", detail: "CSV bruts convertis en Parquet optimisé" },
-      {
-        label: "Data Quality",
-        detail: "Audit automatisé des types et des valeurs manquantes",
-      },
-      {
-        label: "Cleaning",
-        detail: "Déduplication et filtrage des montants incohérents",
-      },
-      {
-        label: "Feature Engineering",
-        detail: "Moyennes glissantes et fréquence quotidienne par compte",
-      },
-      {
-        label: "Fraud Detection",
-        detail: "Seuils critiques et anomalies relatives au comportement",
-      },
-      {
-        label: "Fraud Analytics",
-        detail: "Taux de fraude par ville et par opérateur",
-      },
-    ],
-    technologies: [
-      "Python",
-      "PySpark",
-      "Spark SQL",
-      "Window Functions",
-      "Parquet",
-      "Linux / WSL",
-    ],
-    challenges: [
-      "Qualifier une fraude par rapport au comportement habituel du compte et non par un seuil fixe, ce qui impose de calculer des agrégats glissants par utilisateur avec des Window Functions.",
-      "Partitionner le stockage Parquet par date pour que les requêtes ne lisent que les partitions concernées, sans quoi chaque analyse rescanne le million de lignes.",
-      "Rendre le pipeline idempotent afin qu'une réexécution après incident ne produise ni doublon ni double comptage.",
-      "Mettre en place une journalisation exploitable en production plutôt que des affichages console.",
-    ],
-    results: [
-      "Plus de 1 000 000 de transactions traitées de bout en bout",
-      "Taux de fraude détecté d'environ 1,5 % sur l'ensemble du volume",
-      "Zones à risque identifiées et hiérarchisées : Cotonou, Parakou, Abomey-Calavi",
-      "Stockage Parquet partitionné par date, réduisant le volume relu à chaque analyse",
-    ],
-    screenshots: [],
-    github: `${GITHUB}/mobile-money-transactions-fraud-detection-pyspark`,
-  },
-  {
     slug: "real-estate-data-warehouse",
     title: "Real Estate Data Warehouse",
     category: "data-engineering",
-    status: "completed",
     featured: false,
     period: "2026",
     tagline:
       "Données immobilières brutes converties en Data Warehouse en étoile avec PySpark.",
+    keyResult: "Modèle en étoile dimensionné pour plus de 2 millions de lignes",
     description:
       "Pipeline PySpark transformant des fichiers immobiliers bruts en un Data Warehouse prêt pour l'analyse. Le modèle en étoile permet aux analystes d'identifier les villes rentables, de suivre l'évolution des prix et de comparer les types de biens sans écrire de jointures complexes.",
     problem:
@@ -421,11 +189,11 @@ export const projects: Project[] = [
     slug: "benin-mobile-money-pipeline",
     title: "Benin Mobile Money Pipeline",
     category: "data-engineering",
-    status: "completed",
     featured: false,
     period: "2026",
     tagline:
       "Pipeline PySpark complet avec validation métier et intégration continue GitHub Actions.",
+    keyResult: "Données aberrantes bloquées avant la couche analytique",
     description:
       "Pipeline Data Engineering de bout en bout sur des transactions Mobile Money béninoises : génération de données synthétiques, ingestion Spark, validation, transformations analytiques et stockage Parquet. Le dépôt est couvert par une chaîne d'intégration continue GitHub Actions.",
     problem:
@@ -474,52 +242,30 @@ export const projects: Project[] = [
     slug: "benin-macroeconomic-analysis",
     title: "Benin Macroeconomic Analysis",
     category: "data-analytics",
-    status: "completed",
     featured: false,
     period: "Données 2016 à 2024",
     tagline:
       "Analyse de trois indicateurs macroéconomiques du Bénin à partir des données de la Banque mondiale.",
+    keyResult: "2020 identifiée comme année charnière",
     description:
-      "Analyse de l'évolution du PIB, de l'inflation et des dépenses publiques du Bénin entre 2016 et 2024, à partir des données ouvertes de la Banque mondiale. Le projet couvre le nettoyage, la restructuration des séries, leur fusion et la production des visualisations.",
+      "Consolidation de trois indicateurs de la Banque mondiale (PIB, inflation, dépenses publiques) sur 2016-2024 : passage du format large au format long, fusion sur un index temporel commun, traitement documenté des valeurs manquantes.",
     problem:
-      "Les fichiers de la Banque mondiale sont publiés au format large : une colonne par année, tous les pays mélangés. Ce format est inexploitable tel quel pour comparer trois indicateurs dans le temps, et chaque indicateur arrive dans un fichier séparé avec sa propre structure.",
-    solution:
-      "J'ai construit un traitement reproductible en Pandas : filtrage sur le Bénin et sur la période 2016 à 2024, passage du format large au format long via melt, puis fusion des trois séries sur l'année pour obtenir un jeu de données unique. Les visualisations Matplotlib permettent ensuite de lire les tendances et de rapprocher les indicateurs entre eux. Le dataset nettoyé est exporté pour être réutilisable indépendamment du notebook.",
+      "Les fichiers de la Banque mondiale arrivent au format large, une colonne par année et un fichier par indicateur. Il faut les restructurer avant de pouvoir comparer quoi que ce soit dans le temps.",
     pipeline: [
       { label: "Raw Data", detail: "Fichiers CSV de la Banque mondiale" },
-      { label: "Filtrage", detail: "Bénin, période 2016 à 2024" },
       {
         label: "Transformation",
-        detail: "Passage du format large au format long, fusion sur l'année",
-      },
-      {
-        label: "Analysis",
-        detail: "Tendances et relations entre les trois indicateurs",
+        detail: "Filtrage Bénin 2016-2024, melt, fusion sur l'année",
       },
       {
         label: "Visualization",
         detail: "Graphiques Matplotlib et export du dataset nettoyé",
       },
     ],
-    technologies: [
-      "Python",
-      "Pandas",
-      "Matplotlib",
-      "Jupyter Notebook",
-      "Data Cleaning",
-      "Exploratory Data Analysis",
-    ],
-    challenges: [
-      "Restructurer des fichiers publiés en format large, une colonne par année, vers un format long exploitable pour l'analyse temporelle.",
-      "Fusionner trois indicateurs issus de fichiers distincts sur un index temporel commun sans introduire de décalage.",
-      "Rendre le traitement reproductible depuis les fichiers bruts plutôt que corrigé à la main dans le notebook.",
-    ],
+    technologies: ["Python", "Pandas", "Matplotlib", "Jupyter"],
     results: [
-      "PIB en tendance globalement croissante, avec une accélération visible après 2022",
-      "Inflation volatile, marquée par des pics en 2020 et en 2023",
-      "Dépenses publiques au plus haut en 2020, suivies d'une décrue progressive",
-      "2020 identifiée comme année charnière, avec hausse simultanée de l'inflation et des dépenses",
-      "Dataset nettoyé exporté et réutilisable indépendamment du notebook",
+      "2020 identifiée comme année charnière, avec hausse simultanée de l'inflation et des dépenses publiques",
+      "Dataset nettoyé exporté, réutilisable sans le notebook",
     ],
     screenshots: [],
     github: `${GITHUB}/benin-macroeconomic-analysis`,
@@ -529,15 +275,3 @@ export const projects: Project[] = [
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
-
-export const devopsProjects = projects.filter(
-  (project) =>
-    project.category !== "data-engineering" &&
-    project.category !== "data-analytics",
-);
-
-export const dataProjects = projects.filter(
-  (project) =>
-    project.category === "data-engineering" ||
-    project.category === "data-analytics",
-);

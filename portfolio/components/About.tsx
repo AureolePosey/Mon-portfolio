@@ -12,8 +12,8 @@ export function About() {
         <SectionTitle
           index="01"
           eyebrow="À propos"
-          title="Du développement logiciel au DevOps Engineering"
-          subtitle="Une évolution construite sur quatre ans de développement web et de mises en production."
+          title="Du développement web au Data Engineering"
+          subtitle="Quatre ans de développement full stack, deux ans d'enseignement du SQL, puis des pipelines de données."
         />
       </FadeIn>
 
@@ -21,31 +21,27 @@ export function About() {
         <FadeIn className="lg:sticky lg:top-28 lg:self-start">
           <div className="flex flex-col gap-5 text-base leading-relaxed text-muted">
             <p>
-              J&apos;ai passé quatre ans à développer des applications web :
-              concevoir des bases de données, exposer des APIs, livrer et
-              maintenir du code utilisé au quotidien. Cette expérience m&apos;a
-              appris à raisonner sur le cycle de vie complet d&apos;une
-              application, pas seulement sur la fonctionnalité du jour.
+              Je suis Data Engineer. Je construis des pipelines ETL/ELT en
+              Python, SQL et PySpark : ingestion, contrôles qualité,
+              modélisation en étoile, orchestration avec Airflow. Chaque
+              pipeline est versionné et testé.
             </p>
             <p>
-              Ce sont les problèmes rencontrés après la livraison qui m&apos;ont
-              orienté vers le DevOps : des environnements qui diffèrent entre le
-              poste de développement et le serveur, des déploiements manuels
-              fastidieux, et peu de visibilité sur ce qui tourne réellement une
-              fois en production.
+              J&apos;ai d&apos;abord passé quatre ans en développement full
+              stack chez ROST Digital Services, jusqu&apos;à la mise en
+              production. Mes compétences en SQL m&apos;y ont valu mes
+              premières missions data. En parallèle, j&apos;ai enseigné les
+              bases de données et le SQL pendant deux ans.
             </p>
             <p>
-              Je suis aujourd&apos;hui en formation Expert DevOps. J&apos;y
-              travaille l&apos;administration et l&apos;automatisation des
-              systèmes, la conteneurisation, les pipelines d&apos;intégration et
-              de déploiement continus, l&apos;Infrastructure as Code, le Cloud
-              et l&apos;observabilité. Chaque brique s&apos;accompagne d&apos;un
-              projet pratique, publié sur GitHub au fur et à mesure.
+              Je suis aujourd&apos;hui en Bac+5 à l&apos;EPSI Lille, parcours
+              Data, IA &amp; DevOps. Je cherche un stage en alternance en Data
+              Engineering : 26 semaines en entreprise sur deux ans, au rythme
+              du calendrier de l&apos;école.
             </p>
-            <p className="border-l-2 border-accent pl-5 text-foreground">
-              Je ne viens pas au DevOps depuis l&apos;extérieur. J&apos;ai
-              développé les applications qu&apos;il s&apos;agit maintenant de
-              déployer et d&apos;exploiter.
+            <p className="border-l-2 border-amber pl-5 text-foreground">
+              Basé à Lille, mobile dans le Nord, en Île-de-France et à Caen.
+              Disponible dès maintenant.
             </p>
           </div>
         </FadeIn>

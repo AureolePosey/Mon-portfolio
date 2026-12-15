@@ -5,17 +5,17 @@ import { Section } from "@/components/ui/Section";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { TechBadge } from "@/components/ui/TechBadge";
 import { certifications } from "@/data/certifications";
-import { educations } from "@/data/education";
+import { educations, languages } from "@/data/education";
 
 export function Education() {
   return (
     <Section id="formation" className="bg-band">
       <FadeIn>
         <SectionTitle
-          index="06"
+          index="05"
           eyebrow="Formation"
-          title="Education & Training"
-          subtitle="Un socle académique en informatique, prolongé aujourd'hui par un parcours Expert DevOps."
+          title="Formation et certifications"
+          subtitle="Une licence en informatique au Bénin, et aujourd'hui un Bac+5 à l'EPSI Lille en Data, IA & DevOps."
         />
       </FadeIn>
 
@@ -38,18 +38,15 @@ export function Education() {
                     </span>
                   </div>
 
-                  {education.targetTitle ? (
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {education.targetTitle}
+                  {education.option ? (
+                    <p className="mt-2 text-sm text-foreground">
+                      {education.option}
                     </p>
                   ) : null}
 
-                  {education.option ? (
-                    <p className="mt-2 text-sm text-muted">
-                      Option{" "}
-                      <span className="text-foreground">
-                        {education.option}
-                      </span>
+                  {education.detail ? (
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {education.detail}
                     </p>
                   ) : null}
 
@@ -65,13 +62,15 @@ export function Education() {
                     </span>
                   </p>
 
-                  <ul className="mt-5 flex flex-wrap gap-1.5">
-                    {education.highlights.map((highlight) => (
-                      <li key={highlight}>
-                        <TechBadge label={highlight} size="sm" />
-                      </li>
-                    ))}
-                  </ul>
+                  {education.highlights.length > 0 ? (
+                    <ul className="mt-5 flex flex-wrap gap-1.5">
+                      {education.highlights.map((highlight) => (
+                        <li key={highlight}>
+                          <TechBadge label={highlight} size="sm" />
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </FadeIn>
               </li>
             ))}
@@ -130,6 +129,22 @@ export function Education() {
                     ))}
                   </ul>
                 </FadeIn>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-12 border-b border-border-strong pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+            Langues
+          </h3>
+          <ul className="flex flex-col">
+            {languages.map((language) => (
+              <li
+                key={language.name}
+                className="flex items-baseline gap-3 border-b border-border py-4 text-sm"
+              >
+                <span className="font-semibold">{language.name}</span>
+                <span aria-hidden className="leader" />
+                <span className="text-muted">{language.level}</span>
               </li>
             ))}
           </ul>

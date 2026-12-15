@@ -28,8 +28,8 @@ export function Hero() {
             <FadeIn>
               <span className="inline-flex items-center gap-2.5 rounded-[2px] border border-border bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                 <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber opacity-60" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-amber" />
                 </span>
                 {site.availabilityBadge}
               </span>
@@ -45,10 +45,10 @@ export function Hero() {
             <FadeIn delay={0.14} className="mt-5 w-full">
               <div className="border-t border-border pt-5">
                 <p className="text-2xl font-semibold tracking-tight text-accent sm:text-[1.75rem]">
-                  {site.heroRole}
+                  {site.role}
                 </p>
                 <p className="mt-1.5 font-mono text-sm uppercase tracking-[0.14em] text-muted">
-                  Expert DevOps · {site.secondaryRole}
+                  {site.tagline}
                 </p>
               </div>
             </FadeIn>
@@ -67,9 +67,6 @@ export function Hero() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 font-mono text-[11px] text-muted">
-                {site.heroStackNote}
-              </p>
             </FadeIn>
 
             <FadeIn delay={0.32} className="mt-9">

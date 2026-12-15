@@ -5,9 +5,7 @@ import type { Metadata } from "next";
 import {
   ArrowLeft,
   CircleCheckBig,
-  Clock,
   Lightbulb,
-  Rocket,
   Target,
   TriangleAlert,
   Wrench,
@@ -22,12 +20,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { TechBadge } from "@/components/ui/TechBadge";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { site } from "@/data/site";
-import {
-  categoryBadgeClasses,
-  categoryLabels,
-  statusBadgeClasses,
-  statusLabels,
-} from "@/lib/categories";
+import { categoryBadgeClasses, categoryLabels } from "@/lib/categories";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -66,8 +59,6 @@ export default async function ProjectPage(
     notFound();
   }
 
-  const isCompleted = project.status === "completed";
-
   return (
     <main>
       <section className="border-b border-border">
@@ -92,14 +83,6 @@ export default async function ProjectPage(
               >
                 {categoryLabels[project.category]}
               </span>
-              <span
-                className={cn(
-                  "rounded-pill border px-2.5 py-1 font-mono text-[11px] font-medium",
-                  statusBadgeClasses[project.status],
-                )}
-              >
-                {statusLabels[project.status]}
-              </span>
               {project.period ? (
                 <span className="font-mono text-[11px] text-muted">
                   {project.period}
@@ -120,14 +103,7 @@ export default async function ProjectPage(
             <ul className="flex flex-wrap gap-2">
               {project.technologies.map((technology) => (
                 <li key={technology}>
-                  <TechBadge
-                    label={technology}
-                    variant={
-                      project.category === "software-development"
-                        ? "default"
-                        : "accent"
-                    }
-                  />
+                  <TechBadge label={technology} variant="accent" />
                 </li>
               ))}
             </ul>
@@ -148,14 +124,6 @@ export default async function ProjectPage(
                   </Button>
                 ) : null}
               </div>
-            ) : project.plannedRepository ? (
-              <p className="inline-flex flex-wrap items-center gap-2 rounded-card border border-border bg-surface px-4 py-3 text-sm text-muted">
-                <GitHubIcon className="size-4" />
-                Dépôt prévu :
-                <span className="font-mono text-foreground">
-                  {project.plannedRepository}
-                </span>
-              </p>
             ) : null}
           </FadeIn>
         </Container>
@@ -185,28 +153,6 @@ export default async function ProjectPage(
               </Card>
             </FadeIn>
 
-            {project.objectives && project.objectives.length > 0 ? (
-              <FadeIn>
-                <h2 className="flex items-center gap-2.5 text-xl font-semibold tracking-tight">
-                  <Rocket className="size-5 text-accent" aria-hidden />
-                  Objectifs techniques
-                </h2>
-                <ul className="mt-6 flex flex-col gap-3">
-                  {project.objectives.map((objective) => (
-                    <li
-                      key={objective}
-                      className="flex gap-3 text-sm leading-relaxed text-muted"
-                    >
-                      <span
-                        aria-hidden
-                        className="mt-[7px] size-1.5 shrink-0 rounded-full bg-accent"
-                      />
-                      {objective}
-                    </li>
-                  ))}
-                </ul>
-              </FadeIn>
-            ) : null}
 
             {project.solution ? (
               <FadeIn>
@@ -225,27 +171,6 @@ export default async function ProjectPage(
               </FadeIn>
             ) : null}
 
-            {project.roadmap && project.roadmap.length > 0 ? (
-              <FadeIn>
-                <h2 className="flex items-center gap-2.5 text-xl font-semibold tracking-tight">
-                  <Clock className="size-5 text-accent" aria-hidden />
-                  Étapes de réalisation
-                </h2>
-                <ol className="mt-6 flex flex-col gap-3">
-                  {project.roadmap.map((step, index) => (
-                    <li
-                      key={step}
-                      className="flex gap-4 text-sm leading-relaxed text-muted"
-                    >
-                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-lg border border-border bg-surface font-mono text-[11px] text-accent">
-                        {index + 1}
-                      </span>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-              </FadeIn>
-            ) : null}
 
             {project.screenshots.length > 0 ? (
               <FadeIn>
@@ -303,7 +228,7 @@ export default async function ProjectPage(
             {project.results && project.results.length > 0 ? (
               <FadeIn>
                 <h2 className="flex items-center gap-2.5 text-xl font-semibold tracking-tight">
-                  <CircleCheckBig className="size-5 text-accent" aria-hidden />
+                  <CircleCheckBig className="size-5 text-amber" aria-hidden />
                   Résultats
                 </h2>
                 <ul className="mt-6 flex flex-col gap-3">
@@ -313,7 +238,7 @@ export default async function ProjectPage(
                       className="flex gap-3 text-sm leading-relaxed text-muted"
                     >
                       <CircleCheckBig
-                        className="mt-0.5 size-4 shrink-0 text-accent"
+                        className="mt-0.5 size-4 shrink-0 text-amber"
                         aria-hidden
                       />
                       {result}
@@ -374,7 +299,7 @@ export default async function ProjectPage(
             <FadeIn>
               <Card className="p-6">
                 <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-                  {isCompleted ? "Architecture" : "Architecture prévue"}
+                  Pipeline
                 </h2>
                 <div className="mt-6">
                   <PipelineDiagram stages={project.pipeline} />

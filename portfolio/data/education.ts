@@ -1,34 +1,28 @@
-import type { Education } from "@/types";
+import type { Education, Language } from "@/types";
 
 export const educations: Education[] = [
   {
-    id: "epsi-lille-devops",
-    degree: "Expert DevOps",
-    targetTitle:
-      "Titre visé : Expert en Informatique et Systèmes d'Information, RNCP niveau 7, en cours de préparation",
+    id: "epsi-lille",
+    degree: "Mastère Expert en informatique et systèmes d'information",
+    option: "Data, Intelligence Artificielle & DevOps",
+    detail:
+      "4e année en cours. Stage au rythme de l'alternance : 26 semaines en entreprise sur deux ans.",
     school: "EPSI Lille",
     location: "Lille, France",
     period: "Septembre 2026 - juin 2028",
-    level: "Bac +5 en cours",
-    highlights: [
-      "Automatisation et administration système",
-      "Conteneurisation et orchestration",
-      "CI/CD et Infrastructure as Code",
-      "Cloud et observabilité",
-    ],
+    level: "Bac+5",
+    highlights: [],
   },
   {
-    id: "licence-pro-irt",
-    degree:
-      "Licence Professionnelle en Informatique, Réseaux et Télécommunications",
-    option: "Architecture des Logiciels",
-    school:
-      "ESGIS, École Supérieure de Gestion, d'Informatique et des Sciences",
+    id: "licence-pro-esgis",
+    degree: "Licence professionnelle en informatique",
+    option: "Réseaux et Télécommunications, Architecture des logiciels",
+    school: "ESGIS",
     location: "Cotonou, Bénin",
     period: "2019 - 2022",
-    level: "Bac +3",
+    level: "Bac+3",
     highlights: [
-      "Architecture logicielle et conception d'applications",
+      "Architecture logicielle",
       "Bases de données relationnelles et modélisation",
       "Algorithmique et programmation",
       "Réseaux et systèmes (CCNA)",
@@ -37,16 +31,21 @@ export const educations: Education[] = [
   },
   {
     id: "dt-maintenance-informatique",
-    degree:
-      "Diplôme de Technicien, Installation et maintenance en informatique",
+    degree: "Diplôme de technicien",
+    option: "Installation et maintenance en informatique",
     school: "Lycée technique FM Coulibaly",
     location: "Bénin",
     period: "2016 - 2019",
     level: "Bac technique",
     highlights: [
-      "Installation et maintenance de systèmes informatiques",
+      "Maintenance de systèmes informatiques",
       "Architecture matérielle et réseaux",
-      "Diagnostic et résolution de pannes",
+      "Diagnostic de pannes",
     ],
   },
+];
+
+export const languages: Language[] = [
+  { name: "Français", level: "Langue maternelle" },
+  { name: "Anglais", level: "B2 (professionnel)" },
 ];

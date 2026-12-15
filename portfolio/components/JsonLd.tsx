@@ -9,6 +9,7 @@ export function JsonLd() {
     description: site.seoDescription,
     url: site.siteUrl,
     email: `mailto:${site.email}`,
+    telephone: site.phoneHref.replace("tel:", ""),
     address: {
       "@type": "PostalAddress",
       addressLocality: site.addressLocality,

@@ -13,10 +13,10 @@ export function GitHubSection() {
     <Section id="github">
       <FadeIn>
         <SectionTitle
-          index="07"
+          index="06"
           eyebrow="GitHub"
-          title="Le code, en accès libre"
-          subtitle="Les dépôts publics correspondant à mes projets réalisés. Les projets DevOps viendront s'y ajouter au fur et à mesure."
+          title="Le code des projets"
+          subtitle="Les dépôts publics des projets présentés plus haut."
         />
       </FadeIn>
 

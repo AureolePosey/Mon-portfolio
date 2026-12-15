@@ -1,4 +1,4 @@
-import { Download, Mail, MapPin } from "lucide-react";
+import { Download, Mail, MapPin, Phone } from "lucide-react";
 
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { Button } from "@/components/ui/Button";
@@ -13,6 +13,13 @@ const channels = [
     value: site.email,
     href: `mailto:${site.email}`,
     Icon: Mail,
+    external: false,
+  },
+  {
+    label: "Téléphone",
+    value: site.phone,
+    href: site.phoneHref,
+    Icon: Phone,
     external: false,
   },
   {
@@ -38,20 +45,20 @@ export function Contact() {
         <div className="grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <FadeIn>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-              <span className="text-accent">08 / </span>Contact
+              <span className="text-accent">07 / </span>Contact
             </p>
 
             <h2 className="mt-6 max-w-xl text-3xl font-semibold tracking-tight text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-              Construisons et déployons des applications fiables
+              Je cherche un stage en alternance en Data Engineering
             </h2>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted text-pretty">
               {site.availability}
             </p>
 
-            <p className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-              <MapPin className="size-4" aria-hidden />
-              {site.location}
+            <p className="mt-5 inline-flex items-start gap-2 font-mono text-[11px] uppercase leading-relaxed tracking-[0.14em] text-muted">
+              <MapPin className="size-4 shrink-0" aria-hidden />
+              {site.location} · Mobilité : {site.mobility}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">

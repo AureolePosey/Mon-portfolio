@@ -1,24 +1,6 @@
-export type IconName =
-  | "database"
-  | "workflow"
-  | "cloud"
-  | "code"
-  | "chart"
-  | "server"
-  | "terminal"
-  | "container";
+export type IconName = "database" | "workflow" | "cloud" | "code" | "chart";
 
-export type ProjectCategory =
-  | "systems-automation"
-  | "containerization"
-  | "cicd"
-  | "cloud-iac"
-  | "platform-engineering"
-  | "data-engineering"
-  | "data-analytics"
-  | "software-development";
-
-export type ProjectStatus = "planned" | "in-progress" | "completed";
+export type ProjectCategory = "data-engineering" | "data-analytics";
 
 export interface PipelineStage {
   label: string;
@@ -35,34 +17,32 @@ export interface Project {
   slug: string;
   title: string;
   category: ProjectCategory;
-  status: ProjectStatus;
   featured: boolean;
   period?: string;
   tagline: string;
+  /** Key result shown on the project card. */
+  keyResult: string;
   description: string;
   problem: string;
-  objectives?: string[];
   solution?: string;
   pipeline: PipelineStage[];
   technologies: string[];
-  roadmap?: string[];
   challenges?: string[];
   results?: string[];
   limitations?: string[];
   improvements?: string[];
   screenshots: Screenshot[];
   github?: string;
-  plannedRepository?: string;
   demo?: string;
 }
 
-export interface ArchitectureDiagram {
-  id: string;
+/** Smaller projects listed without a detail page. */
+export interface OtherProject {
   title: string;
+  context?: string;
   description: string;
-  useCase: string;
-  planned: boolean;
-  stages: PipelineStage[];
+  technologies: string[];
+  github: string;
 }
 
 export interface JourneyStep {
@@ -82,32 +62,24 @@ export interface Repository {
   topics: string[];
 }
 
-export type SkillLevel = "used" | "learning" | "exploring";
-
-export interface Skill {
-  name: string;
-  level: SkillLevel;
-}
-
 export interface SkillGroup {
   id: string;
   title: string;
-  description: string;
   icon: IconName;
   primary: boolean;
-  skills: Skill[];
+  skills: string[];
 }
 
-export type ExperienceKind = "devops" | "software" | "teaching" | "data";
+export type ExperienceKind = "software" | "teaching";
 
 export interface Experience {
   id: string;
   role: string;
   company: string;
+  contract: string;
   location: string;
   period: string;
   kind: ExperienceKind;
-  current: boolean;
   summary: string;
   highlights: string[];
   technologies: string[];
@@ -117,7 +89,7 @@ export interface Education {
   id: string;
   degree: string;
   option?: string;
-  targetTitle?: string;
+  detail?: string;
   school: string;
   location: string;
   period: string;
@@ -135,24 +107,31 @@ export interface Certification {
   skills: string[];
 }
 
+export interface Language {
+  name: string;
+  level: string;
+}
+
 export interface SiteConfig {
   name: string;
   initials: string;
   role: string;
-  heroRole: string;
-  secondaryRole: string;
+  tagline: string;
   stackLine: string;
+  seoTitle: string;
   seoDescription: string;
   keywords: string[];
   heroStack: string[];
-  heroStackNote: string;
   heroDescription: string;
   location: string;
+  mobility: string;
   addressLocality: string;
   addressCountry: string;
   availabilityBadge: string;
   availability: string;
   email: string;
+  phone: string;
+  phoneHref: string;
   github: string;
   linkedin: string;
   cvPath: string;
